@@ -118,10 +118,12 @@ Each short link has a `clicks` value stored in MongoDB. When someone visits `/:s
 
 ![SnapLink dashboard](docs/screenshot.png)
 
-## Live demo
+## Live Demo
 
-Live demo URL: _To be added after deployment._
+- **Frontend:** https://url-shortener-1-7a01.onrender.com
+- **Backend/API:** https://url-shortener-6di2.onrender.com
+- **Complete Application:** https://url-shortener-1-7a01.onrender.com
 
-## GitHub repository
+## GitHub Repository
 
-Repository URL: _To be added._
+- **Repository:** https://github.com/Prakashjha06/url-shortener
