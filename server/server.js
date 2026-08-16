@@ -12,6 +12,7 @@ const baseUrl = (process.env.BASE_URL || `http://localhost:${port}`).replace(/\/
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (_req, res) => res.json({ status: 'ok', service: 'url-shortener-api' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/urls', urlRoutes);
 
