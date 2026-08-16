@@ -16,6 +16,7 @@ export default function App() {
   const [urls, setUrls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [deletingId, setDeletingId] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
 
@@ -66,6 +67,26 @@ export default function App() {
     }
   }
 
+  async function deleteLink(id) {
+    if (!window.confirm('Delete this short link? This cannot be undone.')) return;
+
+    setError('');
+    setDeletingId(id);
+
+    try {
+      const response = await fetch(`${apiBase}/api/urls/${id}`, { method: 'DELETE' });
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.message || 'Unable to delete this link.');
+      }
+      setUrls((current) => current.filter((url) => url._id !== id));
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setDeletingId('');
+    }
+  }
+
   return (
     <main className="page-shell">
       <section className="hero">
@@ -103,6 +124,7 @@ export default function App() {
                 <div className="link-actions">
                   <span className="clicks"><strong>{url.clicks}</strong> {url.clicks === 1 ? 'click' : 'clicks'}</span>
                   <button className="copy-button" onClick={() => copyLink(url.shortCode)}>{copied === url.shortCode ? 'Copied!' : 'Copy'}</button>
+                  <button className="delete-button" onClick={() => deleteLink(url._id)} disabled={deletingId === url._id} aria-label={`Delete ${url.shortCode}`}>{deletingId === url._id ? 'Deleting…' : 'Delete'}</button>
                 </div>
               </article>
             ))}

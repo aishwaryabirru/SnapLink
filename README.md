@@ -107,6 +107,7 @@ npm run dev --prefix client
 | `GET` | `/api/health` | Returns API health status |
 | `POST` | `/api/urls` | Creates a short URL from `{ "originalUrl": "https://example.com" }` |
 | `GET` | `/api/urls` | Lists all shortened URLs and click counts |
+| `DELETE` | `/api/urls/:id` | Deletes a shortened URL |
 | `GET` | `/:shortCode` | Redirects to the original URL and increments its click count |
 
 ## Click counting

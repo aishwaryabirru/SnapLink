@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import { nanoid } from 'nanoid';
 import Url from '../models/Url.js';
 
@@ -42,6 +43,21 @@ router.get('/', async (_req, res, next) => {
   try {
     const urls = await Url.find().sort({ createdAt: -1 }).lean();
     return res.json(urls);
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.delete('/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid link ID.' });
+    }
+
+    const deletedUrl = await Url.findByIdAndDelete(req.params.id);
+    if (!deletedUrl) return res.status(404).json({ message: 'Short link not found.' });
+
+    return res.status(204).send();
   } catch (error) {
     return next(error);
   }
