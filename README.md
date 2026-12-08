@@ -124,6 +124,3 @@ Each short link has a `clicks` value stored in MongoDB. When someone visits `/:s
 - **Backend/API:** https://url-shortener-6di2.onrender.com
 - **Complete Application:** https://url-shortener-1-7a01.onrender.com
 
-## GitHub Repository
-
-- **Repository:** https://github.com/Prakashjha06/url-shortener

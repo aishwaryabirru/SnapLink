@@ -6,7 +6,7 @@ import Url from './models/Url.js';
 import urlRoutes from './routes/urlRoutes.js';
 
 const app = express();
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 5001;
 const baseUrl = (process.env.BASE_URL || `http://localhost:${port}`).replace(/\/$/, '');
 
 app.use(cors());

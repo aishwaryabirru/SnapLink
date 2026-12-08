@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const apiBase = import.meta.env.VITE_API_URL || '';
-const publicBase = import.meta.env.VITE_SHORT_URL_BASE || 'http://localhost:5000';
+const publicBase = import.meta.env.VITE_SHORT_URL_BASE || 'http://localhost:5001';
 
 function shortLink(code) {
   return `${publicBase.replace(/\/$/, '')}/${code}`;
